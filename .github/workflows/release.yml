@@ -34,12 +34,10 @@ jobs:
                   body: [
                     'ICX Manager ' + tag,
                     '',
-                    '- SNMP switch Online status and active physical link count.',
-                    '- Active downlink count with configurable uplink and exclusions.',
-                    '- Direct RX/TX throughput from the chosen uplink, in Mbit/s.',
-                    '- All previous per-port administration, protection and PoE controls retained.',
+                    'Numbered release for Home Assistant / HACS.',
+                    'Release includes updated integration files and local brand assets.',
                     '',
-                    'Install or update from HACS, then restart Home Assistant.'
+                    'Install through HACS and restart Home Assistant.'
                   ].join('\n'),
                   draft: false, prerelease: false, generate_release_notes: true
                 });

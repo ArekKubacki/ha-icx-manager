@@ -1,8 +1,10 @@
 # ICX Manager — Home Assistant
 
+![Ikona ICX Manager](custom_components/icx_manager/brand/icon.png)
+
 Lokalna integracja **Brocade / Ruckus ICX** dla Home Assistant, opracowana początkowo dla **ICX6450-48P**, korzystająca z **SNMPv3**.
 
-> **v0.3.0 — wersja testowa**. Kod sprawdzony pod kątem składni i testów funkcji pomocniczych. Wymaga jeszcze testów na fizycznym switchu przed normalnym użytkowaniem.
+> **v0.3.1 — wersja testowa**. Kod sprawdzony pod kątem składni i testów funkcji pomocniczych. Wymaga jeszcze testów na fizycznym switchu przed normalnym użytkowaniem.
 
 ## Funkcje
 
@@ -198,3 +200,17 @@ Wejdź w **Ustawienia → Urządzenia i usługi → ICX Manager → Konfiguruj**
 Przy tworzeniu diagramu **Network Flow Card** przypisz `Online` do statusu switcha, a `Active downlink ports` do `Connected Devices` (pamiętając, że to przybliżony licznik łączy). PoE podłącz jako *Manual*, wybierając istniejącą encję `Total PoE consumption` — **nie sumuj jednocześnie całkowitej mocy i jej składowych per-port**.
 
 Rzeczywiste `entity_id` sprawdzisz w **Ustawienia → Urządzenia i usługi → ICX Manager → Encje**. Zależą one od nazwy urządzenia i wcześniejszych zmian nazw w HA. Status Online informuje o ostatnim głównym odczycie SNMP; przy błędzie podczas pierwszego uruchomienia integracja może nie utworzyć encji przed odzyskaniem łączności.
+
+
+## Ikona integracji (v0.3.1)
+
+ICX Manager ma własną ikonę **przełącznika Ethernet/PoE** w Home Assistant:
+
+- `custom_components/icx_manager/brand/icon.png` — 256×256 px.
+- `custom_components/icx_manager/brand/icon@2x.png` — 512×512 px.
+- `assets/icx-manager-icon.svg` — edytowalne źródło grafiki.
+- `scripts/generate_brand.py` — regenerowanie PNG z SVG; automatyczny workflow po zmianie źródła.
+
+Home Assistant **2026.3 i nowszy** automatycznie rozpoznaje pliki `brand/` w integracjach niestandardowych. Wystarczy zaktualizować do `v0.3.1` przez HACS i ponownie uruchomić Home Assistant. Logo w większych widokach korzysta z tej samej kwadratowej ikony. Nie trzeba modyfikować `manifest.json` poza wersją.
+
+Jeżeli ikona nie pojawi się od razu, odśwież interfejs (Ctrl+Shift+R). **Ikona na liście HACS** może zależeć od wersji HACS i może nadal używać jego własnej pamięci podręcznej — nie oznacza to błędu integracji. Źródłowa ikona nie korzysta z logotypów Home Assistant ani producenta switcha.
